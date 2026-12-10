@@ -98,6 +98,9 @@ table.subj td.nn{text-align:center;font-variant-numeric:tabular-nums;color:var(-
 .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .tag.on{color:var(--accent);border-color:var(--accent-soft);background:var(--accent-soft)}
 .note{font-size:12.5px;color:var(--muted);background:var(--info-soft);border-radius:10px;padding:9px 12px}
+.rule{font-size:14px;color:var(--ink);background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px}
+.rule b{color:var(--accent)}
+table.subj td.pend{color:var(--muted);font-size:12px}
 .kindtag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--info-soft);color:var(--info)}
 .kindtag.link{background:var(--warn-soft);color:var(--warn)}
 .sbadge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
@@ -252,21 +255,21 @@ const PROGRAMS = [
   { name:"스포츠응급처치과정", kind:"융합", biz:"혁신지원사업", host:"응급구조과 + 스포츠재활과", cr:4, stat:"전 과목 개설", s1:15, s2:12, tot:27, comp:0, exp:2,
     subj:[["PA901","생활속의응급처치",2,"하계융합",15,null],["PA902","마사지및테이핑",2,"2학기",null,12]] },
   { name:"전기전문자격증과정", kind:"연계", biz:"혁신지원사업", host:"전기과", cr:12, stat:"전 과목 개설", s1:195, s2:217, tot:412, comp:0, exp:0,
-    subj:[["AS116","회로이론1",3,"1학기",56,null],["AS225","회로이론2",3,"2학기",null,49],["AS104","전기자기학1",3,"1학기",58,null],["AS223","전기자기학2",3,"2학기",null,48],["AS326","전기기기1",3,"1학기",40,null],["AS425","전기기기2",3,"2학기",null,38],["AS328","전력공학1",3,"1학기",41,null],["AS428","전력공학2",3,"2학기",null,41],["AS427","전기설비기술기준",3,"2학기",null,41]] },
+    subj:[["AS116","회로이론1",3,"1학기",56,null,0],["AS225","회로이론2",3,"2학기",null,49],["AS104","전기자기학1",3,"1학기",58,null,0],["AS223","전기자기학2",3,"2학기",null,48],["AS326","전기기기1",3,"1학기",40,null,0],["AS425","전기기기2",3,"2학기",null,38],["AS328","전력공학1",3,"1학기",41,null,1],["AS428","전력공학2",3,"2학기",null,41],["AS427","전기설비기술기준",3,"2학기",null,41]] },
   { name:"국외여행안내사", kind:"연계", biz:"혁신지원사업", host:"관광영어과", cr:5, stat:"전 과목 개설", s1:71, s2:0, tot:71, comp:0, exp:0,
-    subj:[["BE497","관광취업가이던스1",2,"1학기",35,null],["BE484","여행준비와출입국실무",3,"1학기",36,null]] },
+    subj:[["BE497","관광취업가이던스1",2,"1학기",35,null,0],["BE484","여행준비와출입국실무",3,"1학기",36,null,0]] },
   { name:"개인맞춤형운동처방", kind:"연계", biz:"혁신지원사업", host:"스포츠재활과", cr:4, stat:"전 과목 개설", s1:115, s2:64, tot:179, comp:1, exp:1,
-    subj:[["LS444","운동생리학",3,"1학기",65,null],["LS462","병태생리학",2,"2학기",null,64],["LS315","운동검사및처방",3,"1학기",50,null]] },
+    subj:[["LS444","운동생리학",3,"1학기",65,null,3],["LS462","병태생리학",2,"2학기",null,64],["LS315","운동검사및처방",3,"1학기",50,null,1]] },
   { name:"반려동물관리기초", kind:"연계", biz:"혁신지원사업", host:"반려동물산업과", cr:9, stat:"전 과목 개설", s1:48, s2:75, tot:123, comp:0, exp:0,
-    subj:[["CU100","반려동물행동학",3,"1학기",48,null],["CU110","동물간호학",3,"2학기",null,42],["CU120","동물복지및법규",3,"2학기",null,33]] },
+    subj:[["CU100","반려동물행동학",3,"1학기",48,null,3],["CU110","동물간호학",3,"2학기",null,42],["CU120","동물복지및법규",3,"2학기",null,33]] },
   { name:"디지털마케팅", kind:"연계", biz:"혁신지원사업", host:"유통물류과", cr:9, stat:"일부 개설", s1:36, s2:0, tot:36, comp:0, exp:0,
-    subj:[["EM425","컴퓨터활용",3,"미개설",null,null],["EM430","프레젠테이션",3,"미개설",null,null],["EM432","경영정보처리",3,"1학기",36,null]] },
+    subj:[["EM425","컴퓨터활용",3,"미개설",null,null],["EM430","프레젠테이션",3,"미개설",null,null],["EM432","경영정보처리",3,"1학기",36,null,0]] },
   { name:"색채와 표현 나노트랙", kind:"연계", biz:"혁신지원사업", host:"실내건축과", cr:4, stat:"전 과목 개설", s1:70, s2:67, tot:137, comp:0, exp:0,
-    subj:[["AI119","색채디자인",3,"1학기",70,null],["AI217","표현기법과렌더링",3,"2학기",null,67]] },
+    subj:[["AI119","색채디자인",3,"1학기",70,null,0],["AI217","표현기법과렌더링",3,"2학기",null,67]] },
   { name:"경호보안과정", kind:"연계", biz:"혁신지원사업", host:"경찰경호보안과", cr:4, stat:"전 과목 개설", s1:121, s2:0, tot:121, comp:0, exp:0,
-    subj:[["PO106","무도1",2,"1학기",78,null],["PO305","체포호신술",2,"1학기",43,null]] },
+    subj:[["PO106","무도1",2,"1학기",78,null,1],["PO305","체포호신술",2,"1학기",43,null,0]] },
   { name:"엘리트 축구 전문가", kind:"연계", biz:"혁신지원사업", host:"스포츠재활과", cr:9, stat:"일부 개설", s1:108, s2:24, tot:132, comp:0, exp:0,
-    subj:[["LS444","운동생리학",3,"1학기",65,null],["FB111","경기력분석및평가1",3,"1학기",16,null],["FB108","디지털영상분석1",3,"미개설",null,null],["FB308","캡스톤디자인1",3,"1학기",9,null],["FB309","경기력측정및평가3",3,"1학기",9,null],["FB302","디지털경기분석 기초",3,"1학기",9,null],["FB406","캡스톤디자인2",3,"2학기",null,8],["FB407","경기력측정및평가4",3,"2학기",null,8],["FB401","디지털경기분석 심화",3,"2학기",null,8]] }
+    subj:[["LS444","운동생리학",3,"1학기",65,null,3],["FB111","경기력분석및평가1",3,"1학기",16,null,3],["FB108","디지털영상분석1",3,"미개설",null,null],["FB308","캡스톤디자인1",3,"1학기",9,null,0],["FB309","경기력측정및평가3",3,"1학기",9,null,0],["FB302","디지털경기분석 기초",3,"1학기",9,null,0],["FB406","캡스톤디자인2",3,"2학기",null,8],["FB407","경기력측정및평가4",3,"2학기",null,8],["FB401","디지털경기분석 심화",3,"2학기",null,8]] }
 ];
 /* 학과(= 학생이 선택하는 학과) → 주관으로 운영하는 과정 index. 여기 없는 학과는 신설 수요로 분기 */
 const HOSTS = {
@@ -362,40 +365,60 @@ function renderStatus(progs, operating){
     return;
   }
   p.append(el("span", { class:"badge on", text:"● 소단위전공 운영 중 (주관학과)" }));
-  const tot = progs.reduce((a,x) => a + x.tot, 0);
-  const exp = progs.reduce((a,x) => a + x.exp, 0);
+  p.append(el("div", { class:"rule" }, el("b", { text:"집계 기준" }), el("span", { text:" 우리 학과가 아닌 타과 학생이 이수한 실적만 집계합니다." })));
+  // 타과 기준 값: 융합은 주관학과 수강제한이라 수강인원 = 타과, 연계는 「타학과 수강」 값만 사용(2학기는 집계 전)
+  const calc = pr => {
+    let s1 = 0, s2 = 0, pend = false;
+    const rows = pr.subj.map(s => {
+      let a, b;
+      if (pr.kind === "융합"){ a = s[4]; b = s[5]; }
+      else { a = s[4] == null ? null : (s[6] == null ? 0 : s[6]); b = s[5] == null ? null : "pending"; }
+      if (typeof a === "number") s1 += a;
+      if (typeof b === "number") s2 += b;
+      if (b === "pending") pend = true;
+      return { s, a, b };
+    });
+    return { rows, s1, s2, tot: s1 + s2, pend };
+  };
+  const cs = progs.map(calc);
+  const tot = cs.reduce((x, c) => x + c.tot, 0), exp = progs.reduce((x, pr) => x + pr.exp, 0);
+  const anyPend = cs.some(c => c.pend);
   p.append(el("div", { class:"stats" },
     el("div", { class:"stat" }, el("b", { text:String(progs.length) }), el("span", { text:"운영 과정" })),
-    el("div", { class:"stat" }, el("b", { text:tot.toLocaleString() }), el("span", { text:"2026 수강(연인원)" })),
-    el("div", { class:"stat" }, el("b", { text:String(exp) }), el("span", { text:"2026 이수 예상" }))));
-  progs.forEach(pr => {
+    el("div", { class:"stat" }, el("b", { text:tot.toLocaleString() + (anyPend ? "+" : "") }), el("span", { text:"2026 타과 수강(연인원)" })),
+    el("div", { class:"stat" }, el("b", { text:String(exp) }), el("span", { text:"2026 타과 이수 예상" }))));
+  const cell = v => v === "pending" ? "집계 전" : (v == null ? "–" : String(v));
+  progs.forEach((pr, i) => {
+    const c = cs[i];
     const head = el("div", { class:"prog-head" },
       el("span", { class:"kindtag " + (pr.kind === "연계" ? "link" : ""), text:pr.kind }),
       el("span", { class:"pn", text:pr.name }),
       statBadge(pr.stat),
       el("span", { class:"meta", text:pr.host + " · " + pr.biz + " · 이수조건 " + pr.cr + "학점" }));
     const strip = el("div", { class:"statstrip" },
-      el("span", null, el("i", { text:"1학기 " }), el("b", { text:num(pr.s1) })),
-      el("span", null, el("i", { text:"2학기 " }), el("b", { text:num(pr.s2) })),
-      el("span", null, el("i", { text:"수강 계 " }), el("b", { text:String(pr.tot) })),
+      el("span", null, el("i", { text:"1학기 타과 " }), el("b", { text:String(c.s1) })),
+      el("span", null, el("i", { text:"2학기 타과 " }), el("b", { text: c.pend ? (c.s2 ? c.s2 + " + 집계 전" : "집계 전") : String(c.s2) })),
+      el("span", null, el("i", { text:"타과 수강 계 " }), el("b", { text:String(c.tot) + (c.pend ? "+" : "") })),
       el("span", null, el("i", { text:"이수자 " }), el("b", { text:String(pr.comp) })),
       el("span", { class:"hi" }, el("i", { text:"이수 예상 " }), el("b", { text:String(pr.exp) })));
-    const thead = el("tr", null, ...["코드","교과목","학점","개설시기","1학기","2학기"].map(h => el("th", { text:h })));
-    const rows = pr.subj.map(s => el("tr", null,
+    const thead = el("tr", null, ...["코드","교과목","학점","개설시기","1학기 타과","2학기 타과"].map(h => el("th", { text:h })));
+    const rows = c.rows.map(({ s, a, b }) => el("tr", null,
       el("td", { class:"code", text:s[0] }),
       el("td", null, el("span", { text:s[1] })),
       el("td", { class:"nn", text:String(s[2]) }),
       el("td", null, el("span", { class:"tag" + (s[3] === "미개설" ? "" : " on"), text:s[3] })),
-      el("td", { class:"nn", text:num(s[4]) }),
-      el("td", { class:"nn", text:num(s[5]) })));
+      el("td", { class:"nn", text:cell(a) }),
+      el("td", { class:"nn" + (b === "pending" ? " pend" : ""), text:cell(b) })));
     const tbl = el("div", { class:"tablebox" }, el("table", { class:"subj" }, el("thead", null, thead), el("tbody", null, ...rows)));
     const prog = el("div", { class:"prog" }, head, strip, tbl);
-    if (pr.note) prog.append(el("div", { style:"padding:8px 14px" }, el("span", { class:"help", style:"font-size:12.5px", text:"특이사항: " + pr.note })));
+    const notes = [];
+    if (pr.kind === "연계") notes.push("연계전공은 주관학과 학생 수강이 대부분이라, 주관학과가 아닌 학생 수만 따로 표시했습니다. 2학기 타과 수강은 아직 집계 전입니다.");
+    if (pr.note) notes.push(pr.note);
+    if (notes.length) prog.append(el("div", { style:"padding:8px 14px" }, el("span", { class:"help", style:"font-size:12.5px", text:"특이사항: " + notes.join(" ") })));
     p.append(prog);
   });
-  p.append(el("div", { class:"note", text:"※ 수강인원은 과목별 수강인원을 더한 연인원입니다. 2026 이수자는 이수증 기발급자·수강제한(주관학과) 학생을 제외한 조건충족자이며, 이수 예상은 2학기 수강자 전원 이수를 가정한 값입니다. (첨부 운영현황 기준, 2026-12-10)" }));
+  p.append(el("div", { class:"note", text:"※ 우리 학과가 아닌 타과 학생이 이수한 실적만 집계합니다. 융합전공은 주관학과 학생의 수강이 제한되어 수강인원이 곧 타과 학생 수입니다. 연계전공은 주관학과가 아닌 학생 수(교환학생·자유전공학과 포함)만 셉니다. 수강인원은 과목별로 더한 연인원이며, 이수자는 이수증 기발급자와 주관학과 소속을 제외한 조건충족자, 이수 예상은 2학기 수강자 전원 이수를 가정한 값입니다. (첨부 운영현황 기준, 2026-12-10)" }));
 }
-
 /* 3-operating. CQI 칩 + 입력칸 */
 const cqiChip = {}, cqiBox = {};
 CQI_CATS.forEach(c => {
