@@ -1,15 +1,12 @@
 # 소단위전공 운영 의견조사 (연성대학교 교무처)
 
-재학생 의견조사와 학과 수요조사·CQI 두 개의 설문 페이지입니다.
+- 학생용: `/` (`index.html`)
+- 학과용: `/dept/` (`dept/index.html`)
+- 응답 저장: 버셀 서버 함수 `api/submit.js` → 버셀 저장소(Upstash Redis)
+- 경과 보기·엑셀 다운로드: `api/responses.js` (비밀번호를 서버에서 확인)
 
-- 학생용: `index.html` (사이트 루트 `/`)
-- 학과용: `dept/index.html` (`/dept/`)
-- 로고: `logo.png`
-- 응답 수집 스크립트: `Code.gs` (구글 Apps Script)
+## 처음 한 번 설정 (버셀)
+1. 버셀 프로젝트 → Storage → Create Database → Upstash for Redis(무료) → 이 프로젝트에 Connect
+2. 다시 배포(Redeploy)하면 저장이 시작됩니다.
 
-## 응답 수집 연결
-1. 구글 스프레드시트 → 확장 프로그램 ▸ Apps Script 에 `Code.gs` 붙여넣기
-2. 배포 ▸ 새 배포 ▸ 웹 앱 (실행: 나, 액세스: 모든 사용자) → `…/exec` 주소 발급
-3. `index.html` 과 `dept/index.html` 의 `CONFIG.ENDPOINT` 에 그 주소 입력
-
-관리자 경과 보기 비밀번호: 1464 (화면 보호용, 데이터 보안용 아님)
+관리자 비밀번호 기본값 1464. 바꾸려면 버셀 환경변수 `ADMIN_PW` 를 추가하세요.

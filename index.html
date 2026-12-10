@@ -177,7 +177,7 @@ th{background:var(--paper);font-weight:600;white-space:nowrap}
 /* ───────── 설정: 이 부분만 고치면 됩니다 ───────── */
 const CONFIG = {
   // 구글 Apps Script 웹앱 주소(…/exec). 비워 두면 미리보기 모드로 동작하고 저장하지 않습니다.
-  ENDPOINT: "https://script.google.com/macros/s/AKfycbxPh22L5Xz_Vn8a4GqmnAkl8XyQ9jB5qIvp2EkueL1n45TkixpCdBlgOL7I6enajy2zAg/exec",
+  API: "/api",   // 버셀 서버 함수 주소. 비우면 미리보기(저장 안 함)
   org: "연성대학교 교무처",
   period: "",                       // 예: "조사 기간 2026.12.10.(목) ~ 12.19.(토)"
   coursesAreSample: false,          // 실제 2026 목록으로 바꾼 뒤 false
@@ -267,7 +267,7 @@ const save = () => store.set(DRAFT, state);
 /* 머리말 */
 $("#org").textContent = CONFIG.org;
 var _bd = document.getElementById("brandDept"); if (_bd) _bd.textContent = CONFIG.org.split(" ").slice(-1)[0];
-$("#previewNote").hidden = !!CONFIG.ENDPOINT;
+$("#previewNote").hidden = !!CONFIG.API;
 $("#sampleNote").hidden = !CONFIG.coursesAreSample;
 $("#foot").textContent = [CONFIG.period, "문의: " + CONFIG.org].filter(Boolean).join(" · ");
 
@@ -385,10 +385,11 @@ $("#form").addEventListener("submit", async (ev) => {
     opinions:Object.keys(state.cats).map(k => ({ cat:catById[k].label, rel:state.cats[k].rel, text:state.cats[k].text.trim() })) };
   const btn = $("#send"), eSend = $("#eSend");
   eSend.hidden = true;
-  if (CONFIG.ENDPOINT) {
+  if (CONFIG.API) {
     btn.disabled = true; btn.textContent = "제출하는 중…";
     try {
-      await fetch(CONFIG.ENDPOINT, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(payload) });
+      const r = await fetch(CONFIG.API + "/submit", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ kind:"student", rows:rowsOf(id) }) });
+      if (!r.ok) throw new Error(r.status);
     } catch (e) {
       btn.disabled = false; btn.textContent = "의견 제출하기";
       eSend.textContent = "제출하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 적은 내용은 이 기기에 그대로 남아 있습니다.";
@@ -407,11 +408,12 @@ $("#form").addEventListener("submit", async (ev) => {
 });
 function showDone(){ $("#form").hidden = true; $("#done").hidden = false; $("#done").scrollIntoView({ block:"start" }); }
 $("#again").addEventListener("click", () => { store.del(DONE); location.reload(); });
-if (store.get(DONE) && CONFIG.ENDPOINT) { $("#form").hidden = true; $("#done").hidden = false; }
+if (store.get(DONE) && CONFIG.API) { $("#form").hidden = true; $("#done").hidden = false; }
 
 /* ───────── 경과 보기 (관리자) ───────── */
 const ADMIN_PW = "1464", ADMIN_TYPE = "student", ADMIN_LOGKEY = "ysu-student-log", ADMIN_DL = "소단위전공_학생의견";
 function initAdmin(){
+  let adminPw = "";
   document.head.append(el("style", { text:ADMIN_CSS }));
   const brand = document.querySelector(".brand");
   brand.insertBefore(el("button", { type:"button", class:"peek", text:"경과 보기", onclick:gate }), document.getElementById("brandDept"));
@@ -424,7 +426,14 @@ function initAdmin(){
     ov.hidden = false; card.textContent = "";
     const inp = el("input", { type:"password", inputmode:"numeric", class:"pw", placeholder:"••••" });
     const err = el("p", { class:"err", hidden:"", text:"비밀번호가 올바르지 않습니다." });
-    const go = () => { if (inp.value === ADMIN_PW) panel(); else { err.hidden = false; inp.value = ""; inp.focus(); } };
+    const bad = () => { err.hidden = false; inp.value = ""; inp.focus(); };
+    const go = () => {
+      const pw = inp.value; if (!pw) return;
+      if (!CONFIG.API){ if (pw === ADMIN_PW){ adminPw = pw; panel(); } else bad(); return; }
+      fetch(CONFIG.API + "/responses?type=" + ADMIN_TYPE, { headers:{ "x-admin-pw": pw }, cache:"no-store" })
+        .then(r => { if (r.status === 401) bad(); else { adminPw = pw; panel(); } })
+        .catch(() => { adminPw = pw; panel(); });
+    };
     inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
     card.append(
       el("div", { class:"admin-head" }, el("strong", { text:"관리자 — 경과 보기" }), el("button", { class:"x", text:"✕", onclick:shut })),
@@ -435,7 +444,7 @@ function initAdmin(){
   }
   function panel(){
     card.textContent = "";
-    let data = [];
+    let data = [], loadErr = false;
     const body = el("div", { class:"admin-body" });
     card.append(
       el("div", { class:"admin-head" }, el("strong", { text:"응답 경과" }),
@@ -447,21 +456,21 @@ function initAdmin(){
     load();
     function load(){
       body.textContent = ""; body.append(el("p", { class:"help", text:"불러오는 중…" }));
-      fetchRows(rows => { data = rows || []; render(); });
+      fetchRows(rows => { loadErr = rows === null; data = rows || []; render(); });
     }
     function render(){
       body.textContent = "";
       const ids = new Set(data.map(r => r[1]));
       body.append(el("div", { class:"admin-stats" }, astat(ids.size, "응답자(건)"), astat(data.length, "의견 행")));
       if (!data.length){
-        body.append(el("p", { class:"note2", text: CONFIG.ENDPOINT ? "아직 수집된 응답이 없습니다." : "미리보기에서는 이 기기에서 제출해 본 응답만 보입니다. 실제 경과는 배포 후 구글시트 연결 시 표시됩니다." }));
+        body.append(el("p", { class:"note2", text: loadErr ? "응답을 불러오지 못했습니다. 잠시 후 새로고침을 눌러 주세요." : (CONFIG.API ? "아직 수집된 응답이 없습니다." : "미리보기에서는 이 기기에서 제출해 본 응답만 보입니다.") }));
         return;
       }
       const t = el("table", { class:"admin-table" });
       t.append(el("tr", null, ...HEAD.map(h => el("th", { text:h }))));
       data.slice(-300).reverse().forEach(r => t.append(el("tr", null, ...HEAD.map((_, i) => el("td", { text:r[i] == null ? "" : String(r[i]) })))));
       body.append(el("div", { class:"admin-scroll" }, t));
-      if (!CONFIG.ENDPOINT) body.append(el("p", { class:"note2", text:"※ 미리보기 데모 데이터입니다. 배포 후에는 실제 수집 응답이 표시됩니다." }));
+      if (!CONFIG.API) body.append(el("p", { class:"note2", text:"※ 미리보기 데모 데이터입니다. 배포 후에는 실제 수집 응답이 표시됩니다." }));
     }
     function download(){
       if (!data.length){ body.append(el("p", { class:"note2", text:"다운로드할 응답이 없습니다." })); return; }
@@ -477,13 +486,11 @@ function initAdmin(){
   }
   function astat(n, label){ return el("div", { class:"astat" }, el("b", { text:String(n) }), el("span", { text:label })); }
   function fetchRows(cb){
-    if (!CONFIG.ENDPOINT){ cb(store.get(ADMIN_LOGKEY) || []); return; }
-    const name = "__jp" + Math.random().toString(36).slice(2), s = document.createElement("script");
-    const fin = (d) => { try { delete window[name]; } catch(e){} s.remove(); };
-    window[name] = (d) => { fin(); cb(d && d.rows ? d.rows : []); };
-    s.onerror = () => { fin(); cb(null); };
-    s.src = CONFIG.ENDPOINT + (CONFIG.ENDPOINT.includes("?") ? "&" : "?") + "type=" + ADMIN_TYPE + "&callback=" + name;
-    document.body.append(s);
+    if (!CONFIG.API){ cb(store.get(ADMIN_LOGKEY) || []); return; }
+    fetch(CONFIG.API + "/responses?type=" + ADMIN_TYPE, { headers:{ "x-admin-pw": adminPw }, cache:"no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => cb(d && Array.isArray(d.rows) ? d.rows : null))
+      .catch(() => cb(null));
   }
   function loadXlsx(cb){
     if (window.XLSX) return cb(window.XLSX);
