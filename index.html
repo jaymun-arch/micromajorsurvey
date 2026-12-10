@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소단위전공 재학생 의견조사·CQI</title>
+<meta name="claude:search" content="재학생이 소단위전공 운영에 대한 의견을 익명으로 남기는 설문 페이지. 학과를 고르고, 과정 카드를 눌러 선택한 뒤, 시간표·트렌드·콘텐츠·이수 동기 같은 의견 카테고리를 골라 이유를 적어 제출한다. 모바일 한 화면 세로 흐름의 초록빛 설문 양식. 마이크로전공, 나노디그리 수요조사, 학생 의견수렴 폼.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* 설계: 휴대폰 한 손 조작 기준의 한 줄 세로 흐름. 번호 붙은 4단계, 누르는 것은 모두 칩·카드, 하단 고정 진행 막대. */
+:root{
+  --paper:#f3f5f8; --surface:#ffffff; --raise:#fbfcfd; --ink:#111827; --muted:#6b7280; --line:#e6e9f0;
+  --accent:#2563eb; --accent-2:#3b82f6; --accent-soft:#e9f0fe; --on-accent:#ffffff; --warn:#b4431a; --warn-soft:#fdeee6;
+  --display:"Gothic A1","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --paper:#0f1623; --surface:#161e2e; --raise:#1c2638; --ink:#e8edf6; --muted:#97a2b5; --line:#28344a;
+  --accent:#6ea8fe; --accent-2:#93bbff; --accent-soft:#1b2c49; --on-accent:#061a33; --warn:#ffb08a; --warn-soft:#3a2118;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --paper:#0f1623; --surface:#161e2e; --raise:#1c2638; --ink:#e8edf6; --muted:#97a2b5; --line:#28344a;
+  --accent:#6ea8fe; --accent-2:#93bbff; --accent-soft:#1b2c49; --on-accent:#061a33; --warn:#ffb08a; --warn-soft:#3a2118;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body)}
+button,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:660px;margin:0 auto;padding:0 16px 24px;display:flex;flex-direction:column;gap:16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.preview{margin-top:16px;padding:10px 14px;border:1px dashed var(--warn);background:var(--warn-soft);color:var(--warn);border-radius:10px;font-size:14px}
+.brand{display:flex;align-items:center;gap:12px;padding:18px 2px 4px}
+.brand .logo{flex:none;height:54px;width:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px 10px;box-shadow:0 4px 14px -10px rgba(16,20,24,.45)}
+.brand .dept{margin-left:auto;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.intro{display:flex;flex-direction:column;gap:12px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+h1{font:800 clamp(27px,7.4vw,36px)/1.22 var(--display);margin:0;text-wrap:balance;letter-spacing:-.015em;color:var(--accent)}
+.lede{margin:0;color:var(--muted);max-width:34em}
+.anon{display:flex;gap:10px;align-items:flex-start;padding:13px 15px;background:var(--accent-soft);border-radius:14px;font-size:14.5px}
+.anon b{font-weight:600}
+.anon svg{flex:none;margin-top:3px;color:var(--accent)}
+</style>
+<div class="preview" id="previewNote" hidden>미리보기 화면입니다. 지금 제출해도 응답이 저장되지 않고, 저장될 형태만 마지막에 보여 줍니다.</div>
+<div class="brand">
+  <img class="logo" src="logo.png" alt="연성대학교" width="222" height="214">
+</div>
+<header class="intro">
+  <div class="eyebrow" id="org">연성대학교 교무처</div>
+  <h1>소단위전공, 솔직히 어땠나요?</h1>
+  <p class="lede">2026학년도에 운영한 소단위전공을 학생이 실제로 듣고 싶은 과정으로 고치려고 합니다. 누르고 몇 줄 적으면 3분 안에 끝납니다.</p>
+  <div class="anon">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    <span><b>이름과 학번은 묻지 않습니다.</b> 학과만 선택하고, 제출 시각 대신 날짜만 기록합니다. 의견에 본인을 알 수 있는 내용은 적지 않아도 됩니다.</span>
+  </div>
+</header>
+
+<form id="form" novalidate>
+<style>
+form{display:flex;flex-direction:column;gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px;box-shadow:0 1px 2px rgba(16,20,24,.03),0 8px 24px -18px rgba(16,20,24,.25)}
+.step.miss{border-color:var(--warn)}
+.step h2{font:700 19px/1.35 var(--display);margin:0;display:flex;gap:10px;align-items:baseline}
+.num{font:800 14px/1 var(--display);color:var(--on-accent);background:var(--accent);border-radius:999px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;transform:translateY(-2px)}
+.help{margin:0;color:var(--muted);font-size:14.5px}
+.err{margin:0;color:var(--warn);font-size:14px;font-weight:600}
+.sub{font-weight:600;font-size:15px;margin:6px 0 0}
+select{width:100%;padding:13px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);min-height:50px}
+</style>
+<section class="step" id="s1">
+  <h2><span class="num">1</span><label for="dept">어느 학과인가요?</label></h2>
+  <select id="dept"><option value="">학과 선택</option></select>
+  <p class="err" id="e1" hidden>학과를 선택해 주세요.</p>
+</section>
+
+<style>
+.pills,.chips{display:flex;flex-wrap:wrap;gap:8px}
+.pill,.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer;text-align:left;line-height:1.35;transition:background .15s,border-color .15s}
+.pill[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.chip[aria-pressed="true"]::before{content:"✓ "}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{position:relative;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:14px 44px 14px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:92px;transition:background .15s,border-color .15s}
+.card .cname{font-weight:600;line-height:1.35}
+.card .chost{font-size:13px;color:var(--muted)}
+.card .csubs{font-size:13.5px;color:var(--muted);line-height:1.45}
+.card .tick{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:transparent;font-size:14px;font-weight:700}
+.card[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.card[aria-pressed="true"] .tick{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.card.general{min-height:0}
+.sample{font-size:13px;color:var(--warn);margin:0}
+</style>
+<section class="step" id="s2">
+  <h2><span class="num">2</span><span>어떤 과정에 대해 이야기할까요?</span></h2>
+  <p class="sub" id="expLabel">먼저, 소단위전공을 들어 본 적이 있나요?</p>
+  <div class="pills" id="exp" role="group" aria-labelledby="expLabel"></div>
+  <p class="err" id="e2a" hidden>하나를 골라 주세요.</p>
+  <p class="sub" id="courseLabel">의견을 남길 과정을 모두 눌러 주세요.</p>
+  <p class="help">듣지 않은 과정도 괜찮습니다. 왜 신청하지 않았는지가 가장 궁금합니다.</p>
+  <p class="sample" id="sampleNote" hidden>아래 목록은 예시입니다. 2026학년도 실제 운영 과정으로 바꿔야 합니다.</p>
+  <div class="cards" id="courses" role="group" aria-labelledby="courseLabel"></div>
+  <p class="err" id="e2b" hidden>과정을 하나 이상 눌러 주세요. 특정 과정이 아니면 맨 아래 항목을 누르면 됩니다.</p>
+</section>
+
+<style>
+.group{display:flex;flex-direction:column;gap:8px}
+.gname{font-size:13px;font-weight:600;color:var(--muted);margin:4px 0 0}
+.ops{display:flex;flex-direction:column;gap:12px}
+.op{border:1.5px solid var(--accent);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.op-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.op-head strong{font-weight:600;line-height:1.4}
+.link{background:none;border:0;padding:4px 2px;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px;flex:none}
+.rel{display:flex;flex-direction:column;gap:6px}
+.rel span{font-size:13.5px;color:var(--muted)}
+.rel .chip{min-height:38px;padding:6px 12px;font-size:14px}
+.op label{font-size:14.5px;font-weight:600}
+textarea{width:100%;min-height:112px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);resize:vertical;line-height:1.55}
+.count{font-size:12.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted);font-size:14.5px}
+</style>
+<section class="step" id="s3">
+  <h2><span class="num">3</span><span>해당하는 생각을 모두 골라 주세요</span></h2>
+  <p class="help">고른 항목마다 아래에 이유를 적는 칸이 생깁니다. 아쉬운 점과 좋았던 점 모두 고를 수 있습니다.</p>
+  <div id="cats" class="group"></div>
+  <p class="err" id="e3" hidden>생각을 하나 이상 골라 주세요.</p>
+</section>
+
+<section class="step" id="s4">
+  <h2><span class="num">4</span><span>왜 그렇게 생각했나요?</span></h2>
+  <p class="help">구체적일수록 실제 개편에 반영하기 쉽습니다. 과목명, 요일·교시, 써 보고 싶은 도구처럼 떠오르는 대로 적어 주세요.</p>
+  <div class="ops" id="ops"></div>
+  <div class="empty" id="opsEmpty">3번에서 생각을 고르면 여기에 입력칸이 나타납니다.</div>
+</section>
+
+<style>
+.bar{position:sticky;bottom:0;margin:0 -16px;padding:12px 16px;background:var(--surface);border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.status{font-size:13.5px;color:var(--muted);display:flex;gap:6px 12px;flex-wrap:wrap}
+.status .ok{color:var(--accent);font-weight:600}
+.send{background:var(--accent);color:var(--on-accent);border:0;border-radius:12px;padding:13px 22px;font-weight:600;min-height:50px;cursor:pointer;flex:1 1 150px;max-width:260px}
+.send[disabled]{opacity:.6;cursor:progress}
+</style>
+<div class="bar">
+  <div class="status" id="status" aria-live="polite"></div>
+  <button type="submit" class="send" id="send">의견 제출하기</button>
+</div>
+<p class="err" id="eSend" hidden></p>
+</form>
+
+<style>
+.done{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 18px;display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.done h2{font:800 24px/1.3 var(--display);margin:0}
+.done p{margin:0;color:var(--muted)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;font-size:13px;min-width:720px;width:100%}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--paper);font-weight:600;white-space:nowrap}
+.foot{font-size:13px;color:var(--muted);padding:4px 2px 12px}
+</style>
+<section class="done" id="done" hidden>
+  <h2>의견 고맙습니다.</h2>
+  <p>남겨 주신 내용은 2027학년도 소단위전공 개편 논의에 그대로 올립니다.</p>
+  <div id="previewOut" hidden>
+    <p><b>미리보기:</b> 실제 조사에서는 아래 행이 구글 스프레드시트에 쌓입니다.</p>
+    <div class="tablebox"><table id="previewTable"></table></div>
+  </div>
+  <button type="button" class="link" id="again" style="align-self:flex-start">다른 의견을 더 남기기</button>
+</section>
+<div class="foot" id="foot"></div>
+
+</div>
+<script>
+/* ───────── 설정: 이 부분만 고치면 됩니다 ───────── */
+const CONFIG = {
+  // 구글 Apps Script 웹앱 주소(…/exec). 비워 두면 미리보기 모드로 동작하고 저장하지 않습니다.
+  ENDPOINT: "",
+  org: "연성대학교 교무처",
+  period: "",                       // 예: "조사 기간 2026.12.10.(목) ~ 12.19.(토)"
+  coursesAreSample: false,          // 실제 2026 목록으로 바꾼 뒤 false
+  depts: [
+    "전자공학과","정보통신과","전기과","컴퓨터소프트웨어과",
+    "건축과","실내건축과","패션디자인비즈니스과","뷰티스타일리스트과",
+    "게임콘텐츠과","웹툰만화콘텐츠과","영상콘텐츠과","시각디자인과","K-POP과",
+    "유통물류과","경영학과","세무회계과","군사학과","경찰경호보안과",
+    "식품영양학과","호텔외식조리과","카페베이커리과","호텔관광과","항공서비스과","보건의료행정과",
+    "유아특수재활과","응급구조과","스포츠재활과"
+  ],
+  courses: [
+    { name:"코딩에듀케이터과정", host:"컴퓨터소프트웨어과", subjects:["코딩에듀케이터기초","코딩에듀케이터응용","코딩교육프로젝트"] },
+    { name:"드론촬영실무", host:"교무처", subjects:["드론운용기초","항공촬영기초","항공촬영프로젝트"] },
+    { name:"AI와 디지털미디어 제작 과정", host:"교무처", subjects:["AI와 콘텐츠크리에이터 입문","AI와 포토그래피 미디어"] },
+    { name:"디지털미디어활용과정", host:"영상콘텐츠과 · 게임콘텐츠과", subjects:["트렌드미디어제작과 분석","쉽게 배우는 AI활용 콘텐츠제작"] },
+    { name:"자기관리와 자기연출 과정", host:"패션디자인비즈니스과 · 항공서비스과 · 뷰티스타일리스트과 등", subjects:["셀프리더십과 자기관리","셀프메이크업","셀프헤어스타일연출","셀프패션스타일링"] },
+    { name:"카페베이커리와 와인비기너 과정", host:"카페·베이커리과 · 호텔관광과", subjects:["파티시에 비기너","바리스타 비기너","와인소믈리에 비기너"] },
+    { name:"장애영유아보육과정", host:"유아특수재활과", subjects:["언어발달장애","특수아상담및가족지원","감각장애아교육","특수통합교육"] },
+    { name:"클라우드 기초소양 과정", host:"컴퓨터소프트웨어과", subjects:["DX리터러시","클라우드생성형AI활용","생활속의클라우드"] },
+    { name:"스포츠응급처치과정", host:"응급구조과 · 스포츠재활과", subjects:["생활속의 응급처치","마사지 및 테이핑"] }
+  ],
+  exp: ["이수를 마쳤다","듣는 중이거나 일부만 들었다","알지만 신청하지 않았다","이번에 처음 들었다"],
+  cats: [
+    { group:"시간·신청", items:[
+      { id:"time",   label:"시간표에 넣을 수가 없다", ph:"어떤 요일·교시가 전공 수업과 겹쳤나요? 어느 시간대라면 들을 수 있을까요?" },
+      { id:"apply",  label:"신청 방법이나 이수 기준이 복잡하다", ph:"어느 단계에서 막혔나요? (수강신청, 이수 조건 확인, 이수증 신청 등)" },
+      { id:"credit", label:"학점 부담이 크다 · 졸업학점에 도움이 안 된다", ph:"한 학기에 몇 학점까지면 부담 없이 들을 수 있나요?" }
+    ]},
+    { group:"교과목·내용", items:[
+      { id:"trend",  label:"트렌드를 따라가지 못한다", ph:"요즘 현장이나 주변에서 쓰는 기술·도구 중에 빠져 있는 것은 무엇인가요?" },
+      { id:"old",    label:"콘텐츠가 올드하다", ph:"어떤 강의자료·실습도구·사례가 오래됐다고 느꼈나요?" },
+      { id:"nocourse", label:"듣고 싶은 교과목이 없다", ph:"어떤 과목이 있으면 신청하겠나요? 과목명이나 주제를 자유롭게 적어 주세요." },
+      { id:"level",  label:"난이도가 맞지 않는다", ph:"너무 쉬웠나요, 어려웠나요? 어떤 과목의 어떤 부분이 그랬나요?" },
+      { id:"method", label:"수업 방식이 아쉽다", ph:"실습 비중, 온라인·대면 방식, 과제나 평가 방식 중 무엇이 아쉬웠나요?" }
+    ]},
+    { group:"이수할 이유", items:[
+      { id:"bundle", label:"과정 안의 2과목 이상을 모두 들을 필요를 못 느낀다", ph:"어떤 과목만 듣고 싶었나요? 묶음이 어떻게 바뀌면 끝까지 이수하겠나요?" },
+      { id:"benefit",label:"이수해도 얻는 게 없다", ph:"이수증·배지·취업에서 어떤 혜택이 있으면 이수할 마음이 생길까요?" },
+      { id:"career", label:"내 전공이나 진로와 이어지지 않는다", ph:"어떤 진로를 생각하고 있고, 어떤 과정이면 도움이 될까요?" },
+      { id:"unknown",label:"소단위전공을 잘 몰랐다 · 안내가 부족했다", ph:"어디에서 안내받았다면 알 수 있었을까요? (학과 공지, 수강신청 화면, 지도교수 등)" }
+    ]},
+    { group:"좋았던 점·제안", items:[
+      { id:"good",   label:"좋았던 점이 있다", ph:"어떤 과목이나 경험이 좋았나요? 계속 유지했으면 하는 점은?" },
+      { id:"newidea",label:"새로 생기면 좋을 과정이 있다", ph:"다른 학과 과목 중 배워 보고 싶은 것, 묶어 보고 싶은 조합을 적어 주세요." },
+      { id:"etc",    label:"그 밖의 의견", ph:"위에 없는 생각을 자유롭게 적어 주세요." }
+    ]}
+  ]
+};
+/* ───────── 여기까지 설정 ───────── */
+
+const GENERAL = "소단위전공 전반 (특정 과정 아님)";
+const MAXLEN = 1500, DRAFT = "ysu-micro-major-survey-draft", DONE = "ysu-micro-major-survey-done";
+const HEAD = ["제출일","응답ID","학과","참여경험","선택 과정","의견 카테고리","관련 과정","상세 의견"];
+const $ = (s) => document.querySelector(s);
+const catList = CONFIG.cats.flatMap(g => g.items);
+const catById = Object.fromEntries(catList.map(c => [c.id, c]));
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+function el(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  for (const k in (attrs||{})) {
+    if (k === "class") n.className = attrs[k];
+    else if (k === "text") n.textContent = attrs[k];
+    else if (k.slice(0,2) === "on") n.addEventListener(k.slice(2), attrs[k]);
+    else n.setAttribute(k, attrs[k]);
+  }
+  kids.forEach(c => n.append(c));
+  return n;
+}
+
+let state = { dept:"", exp:"", courses:[], cats:{} };   // cats: { id: { text, rel:[] } }
+store.del(DRAFT); store.del(DONE);   // 새로 접속하면 항상 기본(처음) 화면으로 시작
+const saved = null;
+if (saved && typeof saved === "object") {
+  state.dept = CONFIG.depts.concat("목록에 없음").includes(saved.dept) ? saved.dept : "";
+  state.exp = CONFIG.exp.includes(saved.exp) ? saved.exp : "";
+  const names = CONFIG.courses.map(c => c.name).concat(GENERAL);
+  state.courses = (saved.courses||[]).filter(n => names.includes(n));
+  for (const id in (saved.cats||{})) if (catById[id]) state.cats[id] = { text:String(saved.cats[id].text||"").slice(0,MAXLEN), rel:(saved.cats[id].rel||[]).filter(n => state.courses.includes(n)) };
+}
+const save = () => store.set(DRAFT, state);
+
+/* 머리말 */
+$("#org").textContent = CONFIG.org;
+var _bd = document.getElementById("brandDept"); if (_bd) _bd.textContent = CONFIG.org.split(" ").slice(-1)[0];
+$("#previewNote").hidden = !!CONFIG.ENDPOINT;
+$("#sampleNote").hidden = !CONFIG.coursesAreSample;
+$("#foot").textContent = [CONFIG.period, "문의: " + CONFIG.org].filter(Boolean).join(" · ");
+
+/* 1. 학과 */
+const deptSel = $("#dept");
+CONFIG.depts.concat("목록에 없음").forEach(d => deptSel.append(el("option", { value:d, text:d })));
+deptSel.value = state.dept;
+deptSel.addEventListener("change", () => { state.dept = deptSel.value; save(); refresh(); });
+
+/* 2. 참여 경험, 과정 선택 */
+CONFIG.exp.forEach(x => $("#exp").append(el("button", { type:"button", class:"pill", "aria-pressed": String(state.exp === x), text:x,
+  onclick(){ state.exp = x; [...$("#exp").children].forEach(b => b.setAttribute("aria-pressed", String(b.textContent === x))); save(); refresh(); } })));
+
+function courseCard(name, host, subjects, general){
+  const b = el("button", { type:"button", class:"card" + (general ? " general" : ""), "aria-pressed": String(state.courses.includes(name)) },
+    el("span", { class:"tick", "aria-hidden":"true", text:"✓" }),
+    el("span", { class:"cname", text:name }));
+  if (host) b.append(el("span", { class:"chost", text:"주관 " + host }));
+  if (subjects && subjects.length) b.append(el("span", { class:"csubs", text:subjects.join(" · ") }));
+  b.addEventListener("click", () => {
+    const i = state.courses.indexOf(name);
+    if (i < 0) state.courses.push(name); else state.courses.splice(i, 1);
+    b.setAttribute("aria-pressed", String(i < 0));
+    syncRel(); save(); refresh();
+  });
+  return b;
+}
+CONFIG.courses.forEach(c => $("#courses").append(courseCard(c.name, c.host, c.subjects)));
+$("#courses").append(courseCard(GENERAL, "", ["과정을 잘 모르거나, 제도 전체에 대한 의견일 때"], true));
+
+/* 3. 카테고리 칩 */
+const chipById = {};
+CONFIG.cats.forEach(g => {
+  $("#cats").append(el("p", { class:"gname", text:g.group }));
+  const row = el("div", { class:"chips", role:"group", "aria-label":g.group });
+  g.items.forEach(c => {
+    const chip = el("button", { type:"button", class:"chip", "aria-pressed": String(!!state.cats[c.id]), text:c.label, onclick(){ toggleCat(c.id, true); } });
+    chipById[c.id] = chip; row.append(chip);
+  });
+  $("#cats").append(row);
+});
+
+/* 4. 의견 입력칸 */
+const boxById = {};
+function toggleCat(id, focus){
+  if (state.cats[id]) {
+    delete state.cats[id]; boxById[id].remove(); delete boxById[id];
+  } else {
+    state.cats[id] = { text:"", rel:[] }; addBox(id);
+    if (focus) { boxById[id].scrollIntoView({ block:"center", behavior:"smooth" }); }
+  }
+  chipById[id].setAttribute("aria-pressed", String(!!state.cats[id]));
+  save(); refresh();
+}
+function addBox(id){
+  const c = catById[id], taId = "op-" + id;
+  const count = el("div", { class:"count" });
+  const ta = el("textarea", { id:taId, maxlength:String(MAXLEN), placeholder:c.ph });
+  ta.value = state.cats[id].text;
+  const upd = () => { count.textContent = ta.value.length + " / " + MAXLEN + "자"; };
+  ta.addEventListener("input", () => { state.cats[id].text = ta.value; upd(); save(); refresh(); });
+  upd();
+  const box = el("div", { class:"op" },
+    el("div", { class:"op-head" }, el("strong", { text:c.label }), el("button", { type:"button", class:"link", text:"빼기", "aria-label":c.label + " 항목 빼기", onclick(){ toggleCat(id); } })),
+    el("div", { class:"rel" }),
+    el("label", { for:taId, text:"왜 그렇게 생각했나요?" }), ta, count);
+  boxById[id] = box;
+  // 칩 순서대로 정렬해 끼워 넣기
+  const order = catList.map(x => x.id), after = order.slice(order.indexOf(id) + 1).find(x => boxById[x]);
+  $("#ops").insertBefore(box, after ? boxById[after] : null);
+  drawRel(id);
+}
+function drawRel(id){
+  const wrap = boxById[id].querySelector(".rel"), picks = state.courses.filter(n => n !== GENERAL);
+  wrap.textContent = "";
+  state.cats[id].rel = state.cats[id].rel.filter(n => picks.includes(n));
+  if (picks.length < 2) { wrap.hidden = true; return; }
+  wrap.hidden = false;
+  wrap.append(el("span", { text:"특히 어느 과정 이야기인가요? (고르지 않으면 선택한 과정 전체)" }));
+  const row = el("div", { class:"chips" });
+  picks.forEach(n => row.append(el("button", { type:"button", class:"chip", "aria-pressed": String(state.cats[id].rel.includes(n)), text:n,
+    onclick(e){ const r = state.cats[id].rel, i = r.indexOf(n); if (i < 0) r.push(n); else r.splice(i, 1); e.currentTarget.setAttribute("aria-pressed", String(i < 0)); save(); } })));
+  wrap.append(row);
+}
+const syncRel = () => Object.keys(boxById).forEach(drawRel);
+Object.keys(state.cats).forEach(addBox);
+
+/* 진행 상태 */
+function refresh(){
+  const n = Object.keys(state.cats).length, written = Object.values(state.cats).filter(c => c.text.trim()).length;
+  $("#opsEmpty").hidden = n > 0;
+  const st = $("#status"); st.textContent = "";
+  [[!!state.dept, "학과"], [!!state.exp && state.courses.length > 0, "과정 " + state.courses.length + "개"], [n > 0, "의견 " + n + "개" + (n ? " (작성 " + written + ")" : "")]]
+    .forEach(([ok, t]) => st.append(el("span", { class: ok ? "ok" : "", text:(ok ? "✓ " : "○ ") + t })));
+}
+refresh();
+
+/* 제출 */
+function rowsOf(id){
+  const day = new Date().toLocaleDateString("sv-SE");
+  return Object.keys(state.cats).map(k => [day, id, state.dept, state.exp, state.courses.join(", "), catById[k].label, state.cats[k].rel.join(", "), state.cats[k].text.trim()]);
+}
+function mark(stepId, errId, bad){ $(stepId).classList.toggle("miss", bad); $(errId).hidden = !bad; return bad; }
+$("#form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const bad = [
+    mark("#s1", "#e1", !state.dept) && "#s1",
+    (mark("#s2", "#e2a", !state.exp) | mark("#s2", "#e2b", !state.courses.length)) && "#s2",
+    mark("#s3", "#e3", !Object.keys(state.cats).length) && "#s3"
+  ].filter(Boolean);
+  $("#s2").classList.toggle("miss", !state.exp || !state.courses.length);
+  if (bad.length) { $(bad[0]).scrollIntoView({ behavior:"smooth", block:"start" }); return; }
+  const id = Math.random().toString(36).slice(2, 8).toUpperCase();
+  const payload = { id, dept:state.dept, exp:state.exp, courses:state.courses,
+    opinions:Object.keys(state.cats).map(k => ({ cat:catById[k].label, rel:state.cats[k].rel, text:state.cats[k].text.trim() })) };
+  const btn = $("#send"), eSend = $("#eSend");
+  eSend.hidden = true;
+  if (CONFIG.ENDPOINT) {
+    btn.disabled = true; btn.textContent = "제출하는 중…";
+    try {
+      await fetch(CONFIG.ENDPOINT, { method:"POST", mode:"no-cors", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(payload) });
+    } catch (e) {
+      btn.disabled = false; btn.textContent = "의견 제출하기";
+      eSend.textContent = "제출하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 적은 내용은 이 기기에 그대로 남아 있습니다.";
+      eSend.hidden = false; return;
+    }
+  } else {
+    const prows = rowsOf(id);
+    const t = $("#previewTable"); t.textContent = "";
+    t.append(el("tr", null, ...HEAD.map(h => el("th", { text:h }))));
+    prows.forEach(r => t.append(el("tr", null, ...r.map(v => el("td", { text:v })))));
+    $("#previewOut").hidden = false;
+    try { let log = store.get(ADMIN_LOGKEY) || []; log = log.concat(prows); if (log.length > 500) log = log.slice(-500); store.set(ADMIN_LOGKEY, log); } catch(e){}
+  }
+  store.del(DRAFT); store.set(DONE, true);
+  showDone();
+});
+function showDone(){ $("#form").hidden = true; $("#done").hidden = false; $("#done").scrollIntoView({ block:"start" }); }
+$("#again").addEventListener("click", () => { store.del(DONE); location.reload(); });
+if (store.get(DONE) && CONFIG.ENDPOINT) { $("#form").hidden = true; $("#done").hidden = false; }
+
+/* ───────── 경과 보기 (관리자) ───────── */
+const ADMIN_PW = "1464", ADMIN_TYPE = "student", ADMIN_LOGKEY = "ysu-student-log", ADMIN_DL = "소단위전공_학생의견";
+function initAdmin(){
+  document.head.append(el("style", { text:ADMIN_CSS }));
+  const brand = document.querySelector(".brand");
+  brand.insertBefore(el("button", { type:"button", class:"peek", text:"경과 보기", onclick:gate }), document.getElementById("brandDept"));
+  const ov = el("div", { class:"admin-ov", hidden:"" }), card = el("div", { class:"admin-card" });
+  ov.append(card); document.body.append(ov);
+  ov.addEventListener("click", e => { if (e.target === ov) shut(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !ov.hidden) shut(); });
+  function shut(){ ov.hidden = true; card.textContent = ""; }
+  function gate(){
+    ov.hidden = false; card.textContent = "";
+    const inp = el("input", { type:"password", inputmode:"numeric", class:"pw", placeholder:"••••" });
+    const err = el("p", { class:"err", hidden:"", text:"비밀번호가 올바르지 않습니다." });
+    const go = () => { if (inp.value === ADMIN_PW) panel(); else { err.hidden = false; inp.value = ""; inp.focus(); } };
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+    card.append(
+      el("div", { class:"admin-head" }, el("strong", { text:"관리자 — 경과 보기" }), el("button", { class:"x", text:"✕", onclick:shut })),
+      el("p", { class:"help", text:"응답 경과를 보려면 비밀번호를 입력하세요." }),
+      inp, err,
+      el("button", { class:"send", style:"max-width:none", text:"확인", onclick:go }));
+    setTimeout(() => inp.focus(), 60);
+  }
+  function panel(){
+    card.textContent = "";
+    let data = [];
+    const body = el("div", { class:"admin-body" });
+    card.append(
+      el("div", { class:"admin-head" }, el("strong", { text:"응답 경과" }),
+        el("div", { style:"display:flex;gap:8px;margin-left:auto" },
+          el("button", { class:"mini", text:"새로고침", onclick:load }),
+          el("button", { class:"mini pri", text:"엑셀 다운로드", onclick:download }),
+          el("button", { class:"x", text:"✕", onclick:shut }))),
+      body);
+    load();
+    function load(){
+      body.textContent = ""; body.append(el("p", { class:"help", text:"불러오는 중…" }));
+      fetchRows(rows => { data = rows || []; render(); });
+    }
+    function render(){
+      body.textContent = "";
+      const ids = new Set(data.map(r => r[1]));
+      body.append(el("div", { class:"admin-stats" }, astat(ids.size, "응답자(건)"), astat(data.length, "의견 행")));
+      if (!data.length){
+        body.append(el("p", { class:"note2", text: CONFIG.ENDPOINT ? "아직 수집된 응답이 없습니다." : "미리보기에서는 이 기기에서 제출해 본 응답만 보입니다. 실제 경과는 배포 후 구글시트 연결 시 표시됩니다." }));
+        return;
+      }
+      const t = el("table", { class:"admin-table" });
+      t.append(el("tr", null, ...HEAD.map(h => el("th", { text:h }))));
+      data.slice(-300).reverse().forEach(r => t.append(el("tr", null, ...HEAD.map((_, i) => el("td", { text:r[i] == null ? "" : String(r[i]) })))));
+      body.append(el("div", { class:"admin-scroll" }, t));
+      if (!CONFIG.ENDPOINT) body.append(el("p", { class:"note2", text:"※ 미리보기 데모 데이터입니다. 배포 후에는 실제 수집 응답이 표시됩니다." }));
+    }
+    function download(){
+      if (!data.length){ body.append(el("p", { class:"note2", text:"다운로드할 응답이 없습니다." })); return; }
+      loadXlsx(XLSX => {
+        if (!XLSX){ body.append(el("p", { class:"note2", text:"엑셀 모듈을 불러오지 못했습니다." })); return; }
+        const wb = XLSX.utils.book_new(), ws = XLSX.utils.aoa_to_sheet([HEAD, ...data]);
+        XLSX.utils.book_append_sheet(wb, ws, "응답");
+        const d = new Date(), p = n => String(n).padStart(2, "0");
+        try { XLSX.writeFile(wb, ADMIN_DL + "_" + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + ".xlsx"); }
+        catch(e){ body.append(el("p", { class:"note2", text:"이 미리보기 화면에서는 다운로드가 제한됩니다. 배포한 페이지에서 받아 주세요." })); }
+      });
+    }
+  }
+  function astat(n, label){ return el("div", { class:"astat" }, el("b", { text:String(n) }), el("span", { text:label })); }
+  function fetchRows(cb){
+    if (!CONFIG.ENDPOINT){ cb(store.get(ADMIN_LOGKEY) || []); return; }
+    const name = "__jp" + Math.random().toString(36).slice(2), s = document.createElement("script");
+    const fin = (d) => { try { delete window[name]; } catch(e){} s.remove(); };
+    window[name] = (d) => { fin(); cb(d && d.rows ? d.rows : []); };
+    s.onerror = () => { fin(); cb(null); };
+    s.src = CONFIG.ENDPOINT + (CONFIG.ENDPOINT.includes("?") ? "&" : "?") + "type=" + ADMIN_TYPE + "&callback=" + name;
+    document.body.append(s);
+  }
+  function loadXlsx(cb){
+    if (window.XLSX) return cb(window.XLSX);
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+    s.onload = () => cb(window.XLSX); s.onerror = () => cb(null);
+    document.head.append(s);
+  }
+}
+const ADMIN_CSS = ".peek{margin-left:auto;background:var(--surface);border:1.5px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer}.peek:hover{border-color:var(--accent);color:var(--accent)}.brand .dept{margin-left:10px}.admin-ov{position:fixed;inset:0;background:rgba(10,14,13,.5);display:flex;align-items:flex-start;justify-content:center;padding:24px 14px;z-index:50;overflow:auto}.admin-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;max-width:880px;width:100%;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}.admin-head{display:flex;align-items:center;gap:10px}.admin-head strong{font:700 18px/1.3 var(--display)}.x{margin-left:auto;background:none;border:0;font-size:17px;color:var(--muted);cursor:pointer;padding:4px 8px}.mini{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}.mini.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.pw{width:100%;padding:13px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--raise,#f7f7f7);min-height:52px;letter-spacing:.35em;text-align:center;font-size:20px}.admin-stats{display:flex;gap:10px;flex-wrap:wrap}.astat{background:var(--raise,#f7f7f7);border:1px solid var(--line);border-radius:12px;padding:10px 16px;text-align:center;min-width:120px}.astat b{display:block;font:800 22px/1.1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}.astat span{font-size:12px;color:var(--muted)}.admin-scroll{overflow:auto;max-height:52vh;border:1px solid var(--line);border-radius:10px}.admin-table{border-collapse:collapse;font-size:12.5px;min-width:720px;width:100%}.admin-table th,.admin-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;white-space:pre-wrap;max-width:280px}.admin-table th{background:var(--raise,#f7f7f7);position:sticky;top:0}.note2{font-size:13px;color:var(--muted);background:var(--accent-soft);border-radius:10px;padding:10px 12px}";
+initAdmin();
+</script>
+</body>
+</html>
