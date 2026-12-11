@@ -280,7 +280,7 @@ function courseCard(name, host, subjects, general){
   const b = el("button", { type:"button", class:"card" + (general ? " general" : ""), "aria-pressed": String(state.courses.includes(name)) },
     el("span", { class:"tick", "aria-hidden":"true", text:"✓" }),
     el("span", { class:"cname", text:name }));
-  if (host) b.append(el("span", { class:"chost", text:"주관 " + host }));
+  if (host) b.append(el("span", { class:"chost", text:"운영 " + host }));
   if (subjects && subjects.length) b.append(el("span", { class:"csubs", text:subjects.join(" · ") }));
   b.addEventListener("click", () => {
     const i = state.courses.indexOf(name);

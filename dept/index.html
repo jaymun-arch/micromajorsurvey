@@ -271,7 +271,7 @@ const PROGRAMS = [
   { name:"엘리트 축구 전문가", kind:"연계", biz:"혁신지원사업", host:"스포츠재활과", cr:9, stat:"일부 개설", s1:108, s2:24, tot:132, comp:0, exp:0,
     subj:[["LS444","운동생리학",3,"1학기",65,null,3],["FB111","경기력분석및평가1",3,"1학기",16,null,3],["FB108","디지털영상분석1",3,"미개설",null,null],["FB308","캡스톤디자인1",3,"1학기",9,null,0],["FB309","경기력측정및평가3",3,"1학기",9,null,0],["FB302","디지털경기분석 기초",3,"1학기",9,null,0],["FB406","캡스톤디자인2",3,"2학기",null,8],["FB407","경기력측정및평가4",3,"2학기",null,8],["FB401","디지털경기분석 심화",3,"2학기",null,8]] }
 ];
-/* 학과(= 학생이 선택하는 학과) → 주관으로 운영하는 과정 index. 여기 없는 학과는 신설 수요로 분기 */
+/* 학과(= 학생이 선택하는 학과) → 직접 운영하는 과정 index. 여기 없는 학과는 신설 수요로 분기 */
 const HOSTS = {
   "컴퓨터소프트웨어과":[0,7], "영상콘텐츠과":[3], "게임콘텐츠과":[3],
   "패션디자인비즈니스과":[4], "항공서비스과":[4], "뷰티스타일리스트과":[4],
@@ -356,12 +356,12 @@ function renderStatus(progs, operating){
   const p = $("#statusPanel"); p.textContent = "";
   if (!operating){
     p.append(el("span", { class:"badge off", text:"● 현재 운영 중인 소단위전공 없음" }));
-    p.append(el("p", { class:"help", text:"주관으로 운영 중인 소단위전공이 확인되지 않습니다. 아래 3번에서 신설 수요를 적어 주세요. (참여학과로 함께하는 과정이 있다면 3번에 적어 주세요.)" }));
+    p.append(el("p", { class:"help", text:"직접 운영 중인 소단위전공이 확인되지 않습니다. 아래 3번에서 신설 수요를 적어 주세요. (참여학과로 함께하는 과정이 있다면 3번에 적어 주세요.)" }));
     return;
   }
-  p.append(el("span", { class:"badge on", text:"● 소단위전공 운영 중 (주관학과)" }));
+  p.append(el("span", { class:"badge on", text:"● 소단위전공 운영 중 (운영학과)" }));
   p.append(el("div", { class:"rule" }, el("b", { text:"집계 기준" }), el("span", { text:" 우리 학과가 아닌 타과 학생이 이수한 실적만 집계합니다." })));
-  // 타과 기준 값: 융합은 주관학과 수강제한이라 수강인원 = 타과, 연계는 「타학과 수강」 값만 사용(2학기는 집계 전)
+  // 타과 기준 값: 융합은 운영학과 수강제한이라 수강인원 = 타과, 연계는 「타학과 수강」 값만 사용(2학기는 집계 전)
   const calc = pr => {
     let s1 = 0, s2 = 0, pend = false;
     const rows = pr.subj.map(s => {
@@ -407,12 +407,12 @@ function renderStatus(progs, operating){
     const tbl = el("div", { class:"tablebox" }, el("table", { class:"subj" }, el("thead", null, thead), el("tbody", null, ...rows)));
     const prog = el("div", { class:"prog" }, head, strip, tbl);
     const notes = [];
-    if (pr.kind === "연계") notes.push("연계전공은 주관학과 학생 수강이 대부분이라, 주관학과가 아닌 학생 수만 따로 표시했습니다. 2학기 타과 수강은 아직 집계 전입니다.");
+    if (pr.kind === "연계") notes.push("연계전공은 운영학과 학생 수강이 대부분이라, 운영학과가 아닌 학생 수만 따로 표시했습니다. 2학기 타과 수강은 아직 집계 전입니다.");
     if (pr.note) notes.push(pr.note);
     if (notes.length) prog.append(el("div", { style:"padding:8px 14px" }, el("span", { class:"help", style:"font-size:12.5px", text:"특이사항: " + notes.join(" ") })));
     p.append(prog);
   });
-  p.append(el("div", { class:"note", text:"※ 우리 학과가 아닌 타과 학생이 이수한 실적만 집계합니다. 융합전공은 주관학과 학생의 수강이 제한되어 수강인원이 곧 타과 학생 수입니다. 연계전공은 주관학과가 아닌 학생 수(교환학생·자유전공학과 포함)만 셉니다. 수강인원은 과목별로 더한 연인원이며, 이수자는 이수증 기발급자와 주관학과 소속을 제외한 조건충족자, 이수 예상은 2학기 수강자 전원 이수를 가정한 값입니다. (첨부 운영현황 기준, 2026-12-10)" }));
+  p.append(el("div", { class:"note", text:"※ 우리 학과가 아닌 타과 학생이 이수한 실적만 집계합니다. 융합전공은 운영학과 학생의 수강이 제한되어 수강인원이 곧 타과 학생 수입니다. 연계전공은 운영학과가 아닌 학생 수(교환학생·자유전공학과 포함)만 셉니다. 수강인원은 과목별로 더한 연인원이며, 이수자는 이수증 기발급자와 운영학과 소속을 제외한 조건충족자, 이수 예상은 2학기 수강자 전원 이수를 가정한 값입니다. (첨부 운영현황 기준, 2026-12-10)" }));
 }
 /* 3-operating. CQI 칩 + 입력칸 */
 const cqiChip = {}, cqiBox = {};
