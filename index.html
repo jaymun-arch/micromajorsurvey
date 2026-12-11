@@ -54,7 +54,7 @@ h1{font:800 clamp(27px,7.4vw,36px)/1.22 var(--display);margin:0;text-wrap:balanc
 <header class="intro">
   <div class="eyebrow" id="org">연성대학교 교무처</div>
   <h1>소단위전공, 솔직히 어땠나요?</h1>
-  <p class="lede">2026학년도에 운영한 소단위전공을 학생이 실제로 듣고 싶은 과정으로 고치려고 합니다. 누르고 몇 줄 적으면 3분 안에 끝납니다.</p>
+  <p class="lede">2026학년도 소단위전공에서 좋았던 점과 아쉬웠던 점을 듣고, 더 좋은 과정으로 만들려고 합니다. 누르고 몇 줄 적으면 3분 안에 끝납니다.</p>
   <div class="anon">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
     <span><b>이름과 학번은 묻지 않습니다.</b> 학과만 선택하고, 제출 시각 대신 날짜만 기록합니다. 의견에 본인을 알 수 있는 내용은 적지 않아도 됩니다.</span>
@@ -101,7 +101,7 @@ select{width:100%;padding:13px 12px;border:1.5px solid var(--line);border-radius
   <div class="pills" id="exp" role="group" aria-labelledby="expLabel"></div>
   <p class="err" id="e2a" hidden>하나를 골라 주세요.</p>
   <p class="sub" id="courseLabel">의견을 남길 과정을 모두 눌러 주세요.</p>
-  <p class="help">듣지 않은 과정도 괜찮습니다. 왜 신청하지 않았는지가 가장 궁금합니다.</p>
+  <p class="help">들었던 과정은 좋았던 점과 아쉬웠던 점을, 듣지 않은 과정은 신청하지 않은 이유를 알려 주세요.</p>
   <p class="sample" id="sampleNote" hidden>아래 목록은 예시입니다. 2026학년도 실제 운영 과정으로 바꿔야 합니다.</p>
   <div class="cards" id="courses" role="group" aria-labelledby="courseLabel"></div>
   <p class="err" id="e2b" hidden>과정을 하나 이상 눌러 주세요. 특정 과정이 아니면 맨 아래 항목을 누르면 됩니다.</p>
@@ -109,6 +109,7 @@ select{width:100%;padding:13px 12px;border:1.5px solid var(--line);border-radius
 
 <style>
 .group{display:flex;flex-direction:column;gap:8px}
+.gname.pos{color:#15803d}
 .gname{font-size:13px;font-weight:600;color:var(--muted);margin:4px 0 0}
 .ops{display:flex;flex-direction:column;gap:12px}
 .op{border:1.5px solid var(--accent);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
@@ -125,13 +126,13 @@ textarea{width:100%;min-height:112px;padding:12px;border:1.5px solid var(--line)
 </style>
 <section class="step" id="s3">
   <h2><span class="num">3</span><span>해당하는 생각을 모두 골라 주세요</span></h2>
-  <p class="help">고른 항목마다 아래에 이유를 적는 칸이 생깁니다. 아쉬운 점과 좋았던 점 모두 고를 수 있습니다.</p>
+  <p class="help">좋았던 점과 아쉬웠던 점을 모두 고를 수 있습니다. 고른 항목마다 아래에 자세히 적는 칸이 생깁니다.</p>
   <div id="cats" class="group"></div>
   <p class="err" id="e3" hidden>생각을 하나 이상 골라 주세요.</p>
 </section>
 
 <section class="step" id="s4">
-  <h2><span class="num">4</span><span>왜 그렇게 생각했나요?</span></h2>
+  <h2><span class="num">4</span><span>조금 더 자세히 들려주세요</span></h2>
   <p class="help">구체적일수록 실제 개편에 반영하기 쉽습니다. 과목명, 요일·교시, 써 보고 싶은 도구처럼 떠오르는 대로 적어 주세요.</p>
   <div class="ops" id="ops"></div>
   <div class="empty" id="opsEmpty">3번에서 생각을 고르면 여기에 입력칸이 나타납니다.</div>
@@ -197,26 +198,34 @@ const CONFIG = {
   ],
   exp: ["이수를 마쳤다","듣는 중이거나 일부만 들었다","알지만 신청하지 않았다","이번에 처음 들었다"],
   cats: [
-    { group:"시간·신청", items:[
-      { id:"time",   label:"시간표에 넣을 수가 없다", ph:"어떤 요일·교시가 전공 수업과 겹쳤나요? 어느 시간대라면 들을 수 있을까요?" },
-      { id:"apply",  label:"신청 방법이나 이수 기준이 복잡하다", ph:"어느 단계에서 막혔나요? (수강신청, 이수 조건 확인, 이수증 신청 등)" },
-      { id:"credit", label:"학점 부담이 크다 · 졸업학점에 도움이 안 된다", ph:"한 학기에 몇 학점까지면 부담 없이 들을 수 있나요?" }
+    { group:"좋았던 점", tone:"pos", items:[
+      { id:"g_career",  label:"진로·취업 준비에 도움이 됐다", ph:"어떤 진로·자격·포트폴리오에 도움이 됐나요? 구체적으로 적어 주세요." },
+      { id:"g_explore", label:"전공 밖의 분야를 경험해 볼 수 있었다", ph:"새롭게 알게 된 분야나 관심이 생긴 내용이 있다면 적어 주세요." },
+      { id:"g_practical", label:"수업 내용이 실용적이었다", ph:"어떤 과목의 어떤 실습·내용이 특히 쓸모 있었나요?" },
+      { id:"g_record",  label:"이수증·학습 이력이 남아 좋았다", ph:"이수증이나 이력을 어디에 활용했거나 활용할 계획인가요?" },
+      { id:"g_flexible",label:"온라인·계절학기 운영이라 듣기 편했다", ph:"어떤 운영 방식(온라인, 하계·동계 융합학기 등)이 편했나요?" },
+      { id:"g_people",  label:"다른 학과 학생들과 함께 배워 좋았다", ph:"다른 학과 학생들과 함께 수업하며 좋았던 경험을 적어 주세요." },
+      { id:"good",      label:"그 밖에 좋았던 점", ph:"어떤 과목이나 경험이 좋았나요? 계속 유지했으면 하는 점을 적어 주세요." }
     ]},
-    { group:"교과목·내용", items:[
-      { id:"trend",  label:"트렌드를 따라가지 못한다", ph:"요즘 현장이나 주변에서 쓰는 기술·도구 중에 빠져 있는 것은 무엇인가요?" },
-      { id:"old",    label:"콘텐츠가 올드하다", ph:"어떤 강의자료·실습도구·사례가 오래됐다고 느꼈나요?" },
-      { id:"nocourse", label:"듣고 싶은 교과목이 없다", ph:"어떤 과목이 있으면 신청하겠나요? 과목명이나 주제를 자유롭게 적어 주세요." },
-      { id:"level",  label:"난이도가 맞지 않는다", ph:"너무 쉬웠나요, 어려웠나요? 어떤 과목의 어떤 부분이 그랬나요?" },
-      { id:"method", label:"수업 방식이 아쉽다", ph:"실습 비중, 온라인·대면 방식, 과제나 평가 방식 중 무엇이 아쉬웠나요?" }
+    { group:"아쉬웠던 점 · 시간과 신청", items:[
+      { id:"time",   label:"시간표에 넣기 어려웠다", ph:"어떤 요일·교시가 전공 수업과 겹쳤나요? 어느 시간대라면 들을 수 있을까요?" },
+      { id:"apply",  label:"신청 방법·이수 기준을 이해하기 어려웠다", ph:"어느 단계가 헷갈렸나요? (수강신청, 이수 조건 확인, 이수증 신청 등)" },
+      { id:"credit", label:"학점 부담이 있었다", ph:"한 학기에 몇 학점까지면 부담 없이 들을 수 있을까요?" }
     ]},
-    { group:"이수할 이유", items:[
-      { id:"bundle", label:"과정 안의 2과목 이상을 모두 들을 필요를 못 느낀다", ph:"어떤 과목만 듣고 싶었나요? 묶음이 어떻게 바뀌면 끝까지 이수하겠나요?" },
-      { id:"benefit",label:"이수해도 얻는 게 없다", ph:"이수증·배지·취업에서 어떤 혜택이 있으면 이수할 마음이 생길까요?" },
-      { id:"career", label:"내 전공이나 진로와 이어지지 않는다", ph:"어떤 진로를 생각하고 있고, 어떤 과정이면 도움이 될까요?" },
-      { id:"unknown",label:"소단위전공을 잘 몰랐다 · 안내가 부족했다", ph:"어디에서 안내받았다면 알 수 있었을까요? (학과 공지, 수강신청 화면, 지도교수 등)" }
+    { group:"아쉬웠던 점 · 교과목과 수업", items:[
+      { id:"trend",  label:"최신 트렌드가 더 반영되면 좋겠다", ph:"요즘 현장이나 주변에서 쓰는 기술·도구 중 다뤄 주었으면 하는 것은 무엇인가요?" },
+      { id:"old",    label:"강의 자료·실습이 더 새로웠으면 좋겠다", ph:"어떤 강의자료·실습도구·사례를 바꾸면 좋을까요?" },
+      { id:"nocourse", label:"듣고 싶은 교과목이 부족했다", ph:"어떤 과목이 있으면 신청하겠나요? 과목명이나 주제를 자유롭게 적어 주세요." },
+      { id:"level",  label:"난이도가 맞지 않았다", ph:"너무 쉬웠나요, 어려웠나요? 어떤 과목의 어떤 부분이 그랬나요?" },
+      { id:"method", label:"수업 방식이 아쉬웠다", ph:"실습 비중, 온라인·대면 방식, 과제나 평가 방식 중 무엇을 바꾸면 좋을까요?" }
     ]},
-    { group:"좋았던 점·제안", items:[
-      { id:"good",   label:"좋았던 점이 있다", ph:"어떤 과목이나 경험이 좋았나요? 계속 유지했으면 하는 점은?" },
+    { group:"아쉬웠던 점 · 이수 동기와 안내", items:[
+      { id:"bundle", label:"과정 전체(2과목 이상)를 이수할 동기가 약했다", ph:"어떤 과목만 듣고 싶었나요? 묶음이 어떻게 바뀌면 끝까지 이수하겠나요?" },
+      { id:"benefit",label:"이수 혜택이 잘 와닿지 않았다", ph:"이수증·배지·취업에서 어떤 혜택이 있으면 이수할 마음이 생길까요?" },
+      { id:"career", label:"전공·진로와의 연결이 약했다", ph:"어떤 진로를 생각하고 있고, 어떤 과정이면 도움이 될까요?" },
+      { id:"unknown",label:"소단위전공을 잘 몰랐다(안내 부족)", ph:"어디에서 안내받았다면 알 수 있었을까요? (학과 공지, 수강신청 화면, 지도교수 등)" }
+    ]},
+    { group:"바라는 점", items:[
       { id:"newidea",label:"새로 생기면 좋을 과정이 있다", ph:"다른 학과 과목 중 배워 보고 싶은 것, 묶어 보고 싶은 조합을 적어 주세요." },
       { id:"etc",    label:"그 밖의 의견", ph:"위에 없는 생각을 자유롭게 적어 주세요." }
     ]}
@@ -296,7 +305,7 @@ $("#courses").append(courseCard(GENERAL, "", ["과정을 잘 모르거나, 제�
 /* 3. 카테고리 칩 */
 const chipById = {};
 CONFIG.cats.forEach(g => {
-  $("#cats").append(el("p", { class:"gname", text:g.group }));
+  $("#cats").append(el("p", { class:"gname" + (g.tone ? " " + g.tone : ""), text:g.group }));
   const row = el("div", { class:"chips", role:"group", "aria-label":g.group });
   g.items.forEach(c => {
     const chip = el("button", { type:"button", class:"chip", "aria-pressed": String(!!state.cats[c.id]), text:c.label, onclick(){ toggleCat(c.id, true); } });
@@ -328,7 +337,7 @@ function addBox(id){
   const box = el("div", { class:"op" },
     el("div", { class:"op-head" }, el("strong", { text:c.label }), el("button", { type:"button", class:"link", text:"빼기", "aria-label":c.label + " 항목 빼기", onclick(){ toggleCat(id); } })),
     el("div", { class:"rel" }),
-    el("label", { for:taId, text:"왜 그렇게 생각했나요?" }), ta, count);
+    el("label", { for:taId, text:"구체적으로 적어 주세요" }), ta, count);
   boxById[id] = box;
   // 칩 순서대로 정렬해 끼워 넣기
   const order = catList.map(x => x.id), after = order.slice(order.indexOf(id) + 1).find(x => boxById[x]);
