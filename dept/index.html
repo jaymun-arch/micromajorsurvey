@@ -124,6 +124,10 @@ table.subj td.pend{color:var(--muted);font-size:12px}
 .chip[aria-pressed="true"]::before{content:"✓ "}
 .ops{display:flex;flex-direction:column;gap:12px;margin-top:4px}
 .op{border:1.5px solid var(--accent);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.op{transition:box-shadow .3s ease}
+.op.need{border-width:2px;box-shadow:0 0 0 4px var(--accent-soft),0 0 22px rgba(37,99,235,.55);animation:opGlow 1.6s ease-in-out infinite}
+.op.filled{box-shadow:0 0 0 3px var(--accent-soft)}
+@keyframes opGlow{0%,100%{box-shadow:0 0 0 3px var(--accent-soft),0 0 10px rgba(37,99,235,.35)}50%{box-shadow:0 0 0 7px rgba(37,99,235,.22),0 0 34px rgba(37,99,235,.75)}}
 .op-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .op-head strong{font-weight:600;line-height:1.4}
 .link{background:none;border:0;padding:4px 2px;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px;flex:none}
@@ -440,6 +444,7 @@ function addCqiBox(id){
     el("div", { class:"op-head" }, el("strong", { text:c.label }), el("button", { type:"button", class:"link", text:"빼기", onclick(){ toggleCqi(id); } })),
     ta, count);
   cqiBox[id] = box;
+  { const t = box.querySelector("textarea"), mark = () => { const e = !t.value.trim(); box.classList.toggle("need", e); box.classList.toggle("filled", !e); }; mark(); t.addEventListener("input", mark); }
   const order = CQI_CATS.map(x => x.id), after = order.slice(order.indexOf(id) + 1).find(x => cqiBox[x]);
   $("#cqiOps").insertBefore(box, after ? cqiBox[after] : null);
 }
