@@ -245,7 +245,7 @@ const PROGRAMS = [
   { name:"디지털미디어 활용 과정", kind:"융합", biz:"혁신지원사업(26→AID)", host:"영상콘텐츠과 + 게임콘텐츠과", cr:4, stat:"전 과목 개설", s1:65, s2:111, tot:176, comp:0, exp:8,
     subj:[["IC110","트렌드미디어제작과분석",2,"2학기",null,111],["IC111","쉽게배우는AI활용콘텐츠제작",2,"1학기",65,null]] },
   { name:"자기관리와 자기연출 과정", kind:"융합", biz:"RISE 사업", host:"패션디자인비즈니스과 + 항공서비스과 + 뷰티스타일리스트과", cr:8, stat:"전 과목 개설", s1:68, s2:87, tot:155, comp:0, exp:0,
-    subj:[["IS001","셀프리더십과자기관리",2,"1학기",49,null],["IS002","셀프메이크업",2,"하계융합",19,null],["IS003","셀프헤어스타일연출",2,"동계융합",null,20],["IS004","셀프패션스타일링",2,"2학기",null,67]] },
+    subj:[["IS001","셀프리더십과자기관리",2,"1학기",46,null],["IS002","셀프메이크업",2,"하계융합",16,null],["IS003","셀프헤어스타일연출",2,"동계융합",null,20],["IS004","셀프패션스타일링",2,"2학기",null,67]] },
   { name:"카페베이커리와인 비기너 과정", kind:"융합", biz:"혁신지원사업", host:"카페·베이커리과 + 호텔관광과", cr:4, stat:"일부 개설", s1:0, s2:40, tot:40, comp:0, exp:0, note:"2학기 수강자 명단 미수령으로 이수 예상 보류.",
     subj:[["IB001","파티시에비기너",2,"미개설",null,null],["IB002","바리스타비기너",2,"동계융합",null,20],["IB003","와인소믈리에비기너",2,"2학기",null,20]] },
   { name:"장애영유아보육과정", kind:"융합", biz:"혁신지원사업", host:"유아특수재활과", cr:12, stat:"전 과목 개설", s1:82, s2:67, tot:149, comp:0, exp:16,
@@ -380,7 +380,7 @@ function renderStatus(progs, operating){
   const anyPend = cs.some(c => c.pend);
   p.append(el("div", { class:"stats" },
     el("div", { class:"stat" }, el("b", { text:String(progs.length) }), el("span", { text:"운영 과정" })),
-    el("div", { class:"stat" }, el("b", { text:tot.toLocaleString() + (anyPend ? "+" : "") }), el("span", { text:"2026 타과 수강(연인원)" })),
+    el("div", { class:"stat" }, el("b", { text:tot.toLocaleString() + (anyPend ? "+" : "") }), el("span", { text:"2026 1학기 이수 + 2학기 수강신청" })),
     el("div", { class:"stat" }, el("b", { text:String(exp) }), el("span", { text:"2026 타과 이수 예상" }))));
   const cell = v => v === "pending" ? "집계 전" : (v == null ? "–" : String(v));
   progs.forEach((pr, i) => {
@@ -391,12 +391,12 @@ function renderStatus(progs, operating){
       statBadge(pr.stat),
       el("span", { class:"meta", text:pr.host + " · " + pr.biz + " · 이수조건 " + pr.cr + "학점" }));
     const strip = el("div", { class:"statstrip" },
-      el("span", null, el("i", { text:"1학기 타과 " }), el("b", { text:String(c.s1) })),
-      el("span", null, el("i", { text:"2학기 타과 " }), el("b", { text: c.pend ? (c.s2 ? c.s2 + " + 집계 전" : "집계 전") : String(c.s2) })),
-      el("span", null, el("i", { text:"타과 수강 계 " }), el("b", { text:String(c.tot) + (c.pend ? "+" : "") })),
+      el("span", null, el("i", { text:"1학기 이수 " }), el("b", { text:String(c.s1) })),
+      el("span", null, el("i", { text:"2학기 수강신청 " }), el("b", { text: c.pend ? (c.s2 ? c.s2 + " + 집계 전" : "집계 전") : String(c.s2) })),
+      el("span", null, el("i", { text:"합계 " }), el("b", { text:String(c.tot) + (c.pend ? "+" : "") })),
       el("span", null, el("i", { text:"이수자 " }), el("b", { text:String(pr.comp) })),
       el("span", { class:"hi" }, el("i", { text:"이수 예상 " }), el("b", { text:String(pr.exp) })));
-    const thead = el("tr", null, ...["코드","교과목","학점","개설시기","1학기 타과","2학기 타과"].map(h => el("th", { text:h })));
+    const thead = el("tr", null, ...["코드","교과목","학점","개설시기","1학기 이수","2학기 수강신청"].map(h => el("th", { text:h })));
     const rows = c.rows.map(({ s, a, b }) => el("tr", null,
       el("td", { class:"code", text:s[0] }),
       el("td", null, el("span", { text:s[1] })),
@@ -407,12 +407,12 @@ function renderStatus(progs, operating){
     const tbl = el("div", { class:"tablebox" }, el("table", { class:"subj" }, el("thead", null, thead), el("tbody", null, ...rows)));
     const prog = el("div", { class:"prog" }, head, strip, tbl);
     const notes = [];
-    if (pr.kind === "연계") notes.push("연계전공은 운영학과 학생 수강이 대부분이라, 운영학과가 아닌 학생 수만 따로 표시했습니다. 2학기 타과 수강은 아직 집계 전입니다.");
+    if (pr.kind === "연계") notes.push("연계전공은 운영학과 학생 수강이 대부분이라, 운영학과가 아닌 학생 수만 따로 표시했습니다. 2학기 타과 수강신청 인원은 아직 집계 전입니다.");
     if (pr.note) notes.push(pr.note);
     if (notes.length) prog.append(el("div", { style:"padding:8px 14px" }, el("span", { class:"help", style:"font-size:12.5px", text:"특이사항: " + notes.join(" ") })));
     p.append(prog);
   });
-  p.append(el("div", { class:"note", text:"※ 우리 학과가 아닌 타과 학생이 이수한 실적만 집계합니다. 융합전공은 운영학과 학생의 수강이 제한되어 수강인원이 곧 타과 학생 수입니다. 연계전공은 운영학과가 아닌 학생 수(교환학생·자유전공학과 포함)만 셉니다. 수강인원은 과목별로 더한 연인원이며, 이수자는 이수증 기발급자와 운영학과 소속을 제외한 조건충족자, 이수 예상은 2학기 수강자 전원 이수를 가정한 값입니다. (첨부 운영현황 기준, 2026-12-10)" }));
+  p.append(el("div", { class:"note", text:"※ 우리 학과가 아닌 타과 학생의 실적만 집계합니다. 1학기는 이수 인원(F·N 제외), 2학기는 성적 확정 전이라 수강신청 인원입니다. 융합전공은 운영학과 학생의 수강이 제한되어 곧 타과 학생 수이고, 연계전공은 운영학과가 아닌 학생 수만 셉니다. 인원은 과목별로 더한 연인원입니다. (2026-12-14 기준)" }));
 }
 /* 3-operating. CQI 칩 + 입력칸 */
 const cqiChip = {}, cqiBox = {};
