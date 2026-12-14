@@ -161,6 +161,10 @@ textarea{width:100%;min-height:100px;padding:12px;border:1.5px solid var(--line)
     <textarea id="nf-subjects" maxlength="1500" placeholder="예: AI 프롬프트 기초 / 데이터 시각화 입문 / 현장 프로젝트"></textarea>
   </div>
   <div class="field">
+    <label for="nf-fusion">다른 학과와 융합해 만들고 싶은 방향이 있나요? <span class="sub">(함께하고 싶은 학과, 결합 아이디어)</span></label>
+    <textarea id="nf-fusion" maxlength="1500" placeholder="예: 우리 학과의 ○○ 역량 + 컴퓨터소프트웨어과의 AI 활용 → AI 기반 ○○ 서비스 과정"></textarea>
+  </div>
+  <div class="field">
     <label for="nf-reason">왜 이 과정이 필요한가요? <span class="sub">(학생 수요·진로·산업 트렌드 근거)</span></label>
     <textarea id="nf-reason" maxlength="1500" placeholder="어떤 학생에게, 어떤 진로나 역량에 도움이 되는지 구체적으로 적어 주세요."></textarea>
   </div>
@@ -317,7 +321,7 @@ function el(tag, attrs, ...kids){
   return n;
 }
 
-let state = { dept:"", mode:"", cqi:{}, nf:{ intent:"", name:"", subjects:"", reason:"", support:"" }, au:{ name:"", role:"", contact:"" } };
+let state = { dept:"", mode:"", cqi:{}, nf:{ intent:"", name:"", subjects:"", fusion:"", reason:"", support:"" }, au:{ name:"", role:"", contact:"" } };
 store.del(DRAFT);   // 새로 접속하면 항상 기본(처음) 화면으로 시작
 const saved = null;
 if (saved && typeof saved === "object" && DEPTS.includes(saved.dept)) state = Object.assign(state, saved);
@@ -444,7 +448,7 @@ Object.keys(state.cqi).forEach(addCqiBox);
 /* 3-new. 신설 수요 폼 */
 INTENTS.forEach(x => $("#intent").append(el("button", { type:"button", class:"chip", "aria-pressed": String(state.nf.intent === x), text:x,
   onclick(){ state.nf.intent = x; [...$("#intent").children].forEach(b => b.setAttribute("aria-pressed", String(b.textContent === x))); save(); refresh(); } })));
-[["nf-name","name"],["nf-subjects","subjects"],["nf-reason","reason"],["nf-support","support"]].forEach(([id,key]) => {
+[["nf-name","name"],["nf-subjects","subjects"],["nf-fusion","fusion"],["nf-reason","reason"],["nf-support","support"]].forEach(([id,key]) => {
   const n = $("#" + id); n.value = state.nf[key] || "";
   n.addEventListener("input", () => { state.nf[key] = n.value; save(); refresh(); });
 });
@@ -465,7 +469,7 @@ function refresh(){
     items.push([n > 0, "개편 " + n + "개" + (n ? " (작성 " + w + ")" : "")]);
   } else if (state.mode === "new"){
     items.push([!!state.nf.intent, state.nf.intent || "운영 의향"]);
-    items.push([!!(state.nf.name||state.nf.subjects||state.nf.reason).trim(), "구상 작성"]);
+    items.push([!!(state.nf.name||state.nf.subjects||state.nf.fusion||state.nf.reason||"").trim(), "구상 작성"]);
   }
   items.forEach(([ok,t]) => st.append(el("span", { class: ok ? "ok" : "", text:(ok ? "✓ " : "○ ") + t })));
 }
@@ -479,7 +483,7 @@ function buildRows(id){
   if (state.mode === "operating")
     return Object.keys(state.cqi).map(k => base("운영중", "[" + cqiById[k].label + "] " + (state.cqi[k].text||"").trim()));
   const nf = state.nf;
-  const body = ["[운영의향] " + nf.intent, "[희망과정] " + nf.name, "[구성교과목] " + nf.subjects, "[필요성] " + nf.reason, "[필요지원] " + nf.support]
+  const body = ["[운영의향] " + nf.intent, "[희망과정] " + nf.name, "[구성교과목] " + nf.subjects, "[타학과 융합 방향] " + (nf.fusion || ""), "[필요성] " + nf.reason, "[필요지원] " + nf.support]
     .filter(x => x.split("] ")[1]).join("\n");
   return [base("미운영", body)];
 }
